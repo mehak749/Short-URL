@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>URL Shortener</title>
+    </head>
+    <body>
+      <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-image: url('images/img.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+    }
+
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    p {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    a {
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+   @media (max-width: 768px) {
+  body {
+    padding: 20px;
+    height: auto;
+    background-position: top;
+  }
+
+  form {
+    width: 100%;
+    max-width: 90%;
+    padding: 20px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  h2 {
+    font-size: 24px;
+    text-align: center;
+  }
+p{
+  font-size: 16px;
+  text-align: center;
+}
+}
+@media (max-width: 480px) {
+form{
+  padding: 15px;
+}
+h2{
+  font-size: 20px;
+}
+input[type="text"],
+button {
+  font-size: 14px;
+  padding: 10px;
+}
+
+p{
+  font-size: 14px;
+}
+}
+  </style>
+  <h2>URL Shortener App</h2>
+  <form action="/submit" method="post">
+    <input type="text" name="longUrl" placeholder="Enter long URL" required>
+    <button type="submit">Shorten</button>
+  </form>
+
+  <% if (shortUrl) { %>
+    <p>
+      Short URL:
+      <a href="/<%= shortUrl %>" target="_blank">
+        http://localhost:8000/<%= shortUrl %>
+      </a>
+    </p>
+  <% } %>
+</body>
+</html>
